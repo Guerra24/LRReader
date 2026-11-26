@@ -20,37 +20,15 @@ public sealed partial class ModernInput : ContentControl
 	[GeneratedDependencyProperty]
 	public partial object? Control { get; set; }
 
-	[GeneratedDependencyProperty(DefaultValue = "")]
-	public partial string Title { get; set; }
-	[GeneratedDependencyProperty(DefaultValue = "")]
-	public partial string Description { get; set; }
-
-	[GeneratedDependencyProperty(DefaultValue = HorizontalAlignment.Right)]
-	public partial HorizontalAlignment InputHorizontalAlignment { get; set; }
-
 	[GeneratedDependencyProperty(DefaultValueCallback = "GetDefaultThickness")]
 	public partial Thickness TextMargin { get; set; }
 
 	private static object GetDefaultThickness() => new Thickness(0);
 
 	[GeneratedDependencyProperty]
-	public partial string? Glyph { get; set; }
-
-	[GeneratedDependencyProperty]
-	public partial object? Icon { get; set; }
-
-	[GeneratedDependencyProperty]
 	public partial bool IsButton { get; set; }
 
 	partial void OnIsButtonChanged(bool newValue) => IsTabStop = newValue;
-
-	[GeneratedDependencyProperty]
-	public partial string? RightGlyph { get; set; }
-
-	[GeneratedDependencyProperty]
-	public partial ICommand? Command { get; set; }
-	[GeneratedDependencyProperty]
-	public partial object? CommandParameter { get; set; }
 
 	[GeneratedDependencyProperty(DefaultValueCallback = "GetDefaultRightColumnWidth")]
 	public partial GridLength RightColumnWidth { get; set; }

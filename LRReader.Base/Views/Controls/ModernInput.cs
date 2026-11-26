@@ -5,17 +5,43 @@ using PointerReleasedEventArgs = Windows.UI.Xaml.Input.PointerRoutedEventArgs;
 using KeyEventArgs = Windows.UI.Xaml.Input.KeyRoutedEventArgs;
 using FocusChangedEventArgs = Windows.UI.Xaml.RoutedEventArgs;
 using Key = Windows.System.VirtualKey;
+using GeneratedStyledProperty = CommunityToolkit.WinUI.GeneratedDependencyPropertyAttribute;
 
 namespace LRReader.UWP.Views.Controls;
 #else
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
+using System.Windows.Input;
 
 namespace LRReader.Avalonia.Views.Controls;
 #endif
 
 public sealed partial class ModernInput : ContentControl
 {
+
+	[GeneratedStyledProperty(DefaultValue = "")]
+	public partial string Title { get; set; }
+
+	[GeneratedStyledProperty(DefaultValue = "")]
+	public partial string Description { get; set; }
+
+	[GeneratedStyledProperty(DefaultValue = HorizontalAlignment.Right)]
+	public partial HorizontalAlignment InputHorizontalAlignment { get; set; }
+
+	[GeneratedStyledProperty]
+	public partial string? Glyph { get; set; }
+
+	[GeneratedStyledProperty]
+	public partial object? Icon { get; set; }
+
+	[GeneratedStyledProperty]
+	public partial string? RightGlyph { get; set; }
+
+	[GeneratedStyledProperty]
+	public partial ICommand? Command { get; set; }
+	[GeneratedStyledProperty]
+	public partial object? CommandParameter { get; set; }
 
 	protected override void OnPointerEntered(PointerEventArgs e)
 	{
