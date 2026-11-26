@@ -1,6 +1,5 @@
 <Solution>
   <Configurations>
-    <Platform Name="ARM32" />
     <Platform Name="ARM64" />
     <Platform Name="x64" />
   </Configurations>
@@ -8,9 +7,6 @@
     <File Path=".editorconfig" />
   </Folder>
   <Project Path="LRReader.Avalonia.Android/LRReader.Avalonia.Android.csproj" Id="3824b01e-ca50-4f04-95f2-20b85aa7cd83">
-    <Platform Solution="*|ARM32" Project="ARM32" />
-    <Platform Solution="*|ARM64" Project="ARM64" />
-    <Platform Solution="*|x64" Project="ARM64" />
     <Deploy />
   </Project>
   <Project Path="LRReader.Avalonia.Browser/LRReader.Avalonia.Browser.csproj" Id="c42547c5-96dd-4cd3-85fa-ea21f544ac5a" />
@@ -30,7 +26,6 @@
   <Project Path="LRReader.UWP/LRReader.UWP.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />
-    <Deploy Solution="*|ARM64" />
-    <Deploy Solution="*|x64" />
+    <Deploy />
   </Project>
 </Solution>

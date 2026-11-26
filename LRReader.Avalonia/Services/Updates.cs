@@ -35,6 +35,7 @@ namespace LRReader.Avalonia.Services
 		}
 
 		[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Interoperability", "CA1416")]
+		[System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Usage", "AVA2003")]
 		public override async Task<UpdateResult> DownloadAndInstall(IProgress<double> progress, CheckForUpdatesResult? check = null)
 		{
 			try

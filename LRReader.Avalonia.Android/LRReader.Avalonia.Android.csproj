@@ -6,7 +6,6 @@
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Platforms>ARM32;ARM64</Platforms>
     <RuntimeIdentifiers>android-arm;android-arm64</RuntimeIdentifiers>
     <ApplicationId>net.guerra24.lrreader</ApplicationId>
     <ApplicationVersion>1</ApplicationVersion>
@@ -20,7 +19,6 @@
   <ItemGroup>
     <PackageReference Include="Avalonia.Android" Version="12.2.0" />
     <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.2" />
-    <PackageReference Include="Xamarin.AndroidX.Lifecycle.Common.Java8" Version="2.10.0.2" />
   </ItemGroup>
 
   <PropertyGroup Condition="'$(NightlyAndroid)' == 'true'">
