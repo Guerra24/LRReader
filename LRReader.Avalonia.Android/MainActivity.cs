@@ -7,6 +7,8 @@ using AndroidX.Activity.Result.Contract;
 using AndroidX.AppCompat.App;
 using AndroidX.Core.Content;
 using Avalonia.Android;
+using Google.Android.Material.Color;
+using Google.Android.Material.Dialog;
 using AlertDialog = AndroidX.AppCompat.App.AlertDialog;
 
 namespace LRReader.Avalonia.Android;
@@ -16,17 +18,19 @@ namespace LRReader.Avalonia.Android;
 	Theme = "@style/MyTheme.NoActionBar",
 	Icon = "@drawable/icon",
 	MainLauncher = true)]
-public class PermissionGateActivity : AppCompatActivity, IActivityResultCallback
+public class NetworkPermissionActivity : AppCompatActivity, IActivityResultCallback
 {
-	private ActivityResultLauncher? _permissionLauncher;
-	private AlertDialog? _rationaleDialog;
+	private ActivityResultLauncher? _launcher;
+	private AlertDialog? _dialog;
 	private bool _hasRequestedOnce;
 
 	protected override void OnCreate(Bundle? savedInstanceState)
 	{
 		base.OnCreate(savedInstanceState);
 
-		_permissionLauncher = RegisterForActivityResult(
+		DynamicColors.ApplyToActivityIfAvailable(this);
+
+		_launcher = RegisterForActivityResult(
 			new ActivityResultContracts.RequestPermission(),
 			this);
 	}
@@ -37,40 +41,40 @@ public class PermissionGateActivity : AppCompatActivity, IActivityResultCallback
 
 		if (!OperatingSystem.IsAndroidVersionAtLeast(37) || ContextCompat.CheckSelfPermission(this, Manifest.Permission.AccessLocalNetwork) == Permission.Granted)
 		{
-			_rationaleDialog?.Dismiss();
-			StartAvaloniaApp();
+			_dialog?.Dismiss();
+			LaunchAvalonia();
 			return;
 		}
 
 		if (!_hasRequestedOnce)
 		{
 			_hasRequestedOnce = true;
-			_permissionLauncher?.Launch(Manifest.Permission.AccessLocalNetwork);
+			_launcher?.Launch(Manifest.Permission.AccessLocalNetwork);
 		}
-		else if (_rationaleDialog is not { IsShowing: true })
+		else if (_dialog is not { IsShowing: true })
 		{
-			ShowPermissionRequiredDialog();
+			ShowDialog();
 		}
 	}
 
 	public void OnActivityResult(Java.Lang.Object? result)
 	{
 		if (result is Java.Lang.Boolean b && b.BooleanValue())
-			StartAvaloniaApp();
+			LaunchAvalonia();
 		else
-			ShowPermissionRequiredDialog();
+			ShowDialog();
 	}
 
-	private void ShowPermissionRequiredDialog()
+	private void ShowDialog()
 	{
 		if (!OperatingSystem.IsAndroidVersionAtLeast(37))
 			return;
 
 		bool canAskAgain = ShouldShowRequestPermissionRationale(Manifest.Permission.AccessLocalNetwork);
 
-		var builder = new AlertDialog.Builder(this)
-			.SetTitle("Local Network Access Required")!
-			.SetMessage("This app needs access to your local network.")!
+		var builder = new MaterialAlertDialogBuilder(this)
+			.SetTitle("LRReader needs Local Network access permission")!
+			.SetMessage("For obvious reasons...")!
 			.SetCancelable(false)!
 			.SetNegativeButton("Exit", (_, _) => FinishAffinity());
 
@@ -79,7 +83,7 @@ public class PermissionGateActivity : AppCompatActivity, IActivityResultCallback
 			{
 				if (!OperatingSystem.IsAndroidVersionAtLeast(37))
 					return;
-				_permissionLauncher?.Launch(Manifest.Permission.AccessLocalNetwork);
+				_launcher?.Launch(Manifest.Permission.AccessLocalNetwork);
 			});
 		else
 			builder.SetPositiveButton("Open Settings", (_, _) =>
@@ -89,10 +93,10 @@ public class PermissionGateActivity : AppCompatActivity, IActivityResultCallback
 				StartActivity(intent);
 			});
 
-		_rationaleDialog = builder.Show();
+		_dialog = builder.Show();
 	}
 
-	private void StartAvaloniaApp()
+	private void LaunchAvalonia()
 	{
 		StartActivity(new Intent(this, typeof(MainActivity)));
 		Finish();
