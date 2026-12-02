@@ -14,8 +14,8 @@
                        DefaultButton="Primary">
     <StackPanel Spacing="10">
         <TextBox x:Name="ProfileName" PlaceholderText="{ext:LocalizedString Key=/Dialogs/ServerProfile/ProfileName/PlaceholderText}" TextChanging="ProfileName_TextChanging" />
-        <TextBox x:Name="ProfileServerAddress" PlaceholderText="{ext:LocalizedString Key=/Dialogs/ServerProfile/ProfileAddress/PlaceholderText}" Text="http://" TextChanging="ProfileServerAddress_TextChanging" />
-        <TextBox x:Name="ProfileServerApiKey" PasswordChar="*" PlaceholderText="{ext:LocalizedString Key=/Dialogs/ServerProfile/ProfileApiKey/PlaceholderText}" />
+        <TextBox x:Name="ProfileServerAddress" TextInputOptions.ContentType="Url" PlaceholderText="{ext:LocalizedString Key=/Dialogs/ServerProfile/ProfileAddress/PlaceholderText}" TextChanging="ProfileServerAddress_TextChanging" />
+        <TextBox x:Name="ProfileServerApiKey" PasswordChar="*" TextInputOptions.ContentType="Password" PlaceholderText="{ext:LocalizedString Key=/Dialogs/ServerProfile/ProfileApiKey/PlaceholderText}" />
         <TextBlock x:Name="ProfileError" Foreground="#FF4141" />
     </StackPanel>
 </ui:FAContentDialog>
