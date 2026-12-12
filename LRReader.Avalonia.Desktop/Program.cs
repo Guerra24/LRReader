@@ -1,6 +1,7 @@
-using System;
 using Avalonia;
+using LRReader.Avalonia.Extensions;
 using LRReader.Shared.Services;
+using System;
 
 namespace LRReader.Avalonia.Desktop;
 
@@ -21,6 +22,7 @@ static class Program
 		AppBuilder.Configure<App>()
 		.UsePlatformDetect()
 		.UseWaylandWithFallback()
+		.UseOpenSans()
 		.With(new SkiaOptions
 		{
 			MaxGpuResourceSizeBytes = 536870912 // 512mib

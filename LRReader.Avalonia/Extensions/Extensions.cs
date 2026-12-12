@@ -1,6 +1,7 @@
 ﻿using Avalonia.Animation.Easings;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Avalonia.Media;
 using Avalonia.Rendering.Composition;
 using Avalonia.Styling;
 using FluentAvalonia.UI.Controls;
@@ -228,4 +229,12 @@ public static class ImageExtensions
 			}
 		}
 	}
+}
+
+public static class AvaloniaExtensions
+{
+	public static AppBuilder UseOpenSans(this AppBuilder app) => app.With(new FontManagerOptions
+	{
+		DefaultFamilyName = "avares://LRReader.Avalonia/Assets/Fonts#Open Sans"
+	});
 }

@@ -2,6 +2,7 @@
 using Avalonia;
 using Avalonia.Android;
 using LRReader.Avalonia.Android.Services;
+using LRReader.Avalonia.Extensions;
 using LRReader.Shared.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -24,6 +25,7 @@ namespace LRReader.Avalonia.Android
 		protected override AppBuilder CustomizeAppBuilder(AppBuilder builder)
 		{
 			return base.CustomizeAppBuilder(builder)
+			.UseOpenSans()
 			.With(new SkiaOptions
 			{
 				MaxGpuResourceSizeBytes = 536870912 // 512mib

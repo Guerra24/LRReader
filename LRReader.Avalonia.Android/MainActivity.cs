@@ -73,7 +73,7 @@ public class NetworkPermissionActivity : AppCompatActivity, IActivityResultCallb
 		bool canAskAgain = ShouldShowRequestPermissionRationale(Manifest.Permission.AccessLocalNetwork);
 
 		var builder = new MaterialAlertDialogBuilder(this)
-			.SetTitle("LRReader needs Local Network access permission")!
+			.SetTitle("LRReader needs Nearby devices permission")!
 			.SetMessage("For obvious reasons...")!
 			.SetCancelable(false)!
 			.SetNegativeButton("Exit", (_, _) => FinishAffinity());

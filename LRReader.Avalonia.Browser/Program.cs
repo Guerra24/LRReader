@@ -1,5 +1,6 @@
 ﻿using Avalonia;
 using Avalonia.Browser;
+using LRReader.Avalonia.Extensions;
 using LRReader.Shared.Services;
 
 namespace LRReader.Avalonia.Browser;
@@ -11,7 +12,7 @@ internal sealed partial class Program
 		try
 		{
 			Init.EarlyInit(new DummyEntryPoint());
-			await BuildAvaloniaApp().StartBrowserAppAsync("out");
+			await BuildAvaloniaApp().UseOpenSans().StartBrowserAppAsync("out");
 		}
 		catch (Exception ex)
 		{

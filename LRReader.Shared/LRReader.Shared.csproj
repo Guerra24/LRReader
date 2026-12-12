@@ -14,7 +14,7 @@
     <CsWinRTEnableManifestFreeActivation>false</CsWinRTEnableManifestFreeActivation>
     <DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <Features Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">runtime-async=on</Features>
+    <Features Condition="'$(TargetFramework)' != 'net11.0-browser'">runtime-async=on</Features>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0-windows10.0.26100.0' Or '$(TargetFramework)' == 'net11.0-windows10.0.26100.1'">
@@ -25,10 +25,10 @@
     <PackageReference Include="AvifNet" Version="0.0.0-alpha.0.6" />
     <PackageReference Include="CommunityToolkit.Common" Version="8.4.2" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="Caching" Version="5.1.5" />
+    <PackageReference Include="Caching" Version="5.1.6" />
     <PackageReference Include="JxlNet" Version="0.12.0.5" />
-    <PackageReference Include="KeyedSemaphores" Version="6.1.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+    <PackageReference Include="KeyedSemaphores" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     <PackageReference Include="RestSharp" Version="114.1.0" />
     <PackageReference Include="Sentry" Version="6.12.0" />
     <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />

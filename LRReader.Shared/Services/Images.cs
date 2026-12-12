@@ -119,7 +119,9 @@ public class ImagesService : IService
 					return null;
 				if (cancellationToken.IsCancellationRequested)
 					return null;
+#if !BROWSER
 				await imagesCache.AddReplaceAsync(path, image, DateTime.UtcNow.AddMinutes(15));
+#endif
 				return image;
 			}
 			catch (OperationCanceledException)
@@ -165,10 +167,14 @@ public class ImagesService : IService
 					if (cancellationToken.IsCancellationRequested)
 						return null;
 					// While overloaded the api might return ok but without any content
+#if !BROWSER
 					Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 					await File.WriteAllBytesAsync(path, data, cancellationToken);
+#endif
 				}
+#if !BROWSER
 				await thumbnailsCache.AddReplaceAsync(thumbKey, data, DateTime.UtcNow.AddMinutes(15));
+#endif
 				return data;
 			}
 			catch (OperationCanceledException)
@@ -201,9 +207,7 @@ public class ImagesService : IService
 	{
 		await Task.CompletedTask.ConfigureAwait(ConfigureAwaitOptions.ForceYielding);
 
-		await imagesCache.ClearAsync();
-		await imagesSizeCache.ClearAsync();
-		await thumbnailsCache.ClearAsync();
+		await Task.WhenAll(imagesCache.ClearAsync(), imagesSizeCache.ClearAsync(), thumbnailsCache.ClearAsync());
 		thumbnailCacheDirectory.GetDirectories().ToList().ForEach(dir => dir.Delete(true));
 	}
 

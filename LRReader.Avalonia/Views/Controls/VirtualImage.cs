@@ -222,12 +222,14 @@ public class VirtualImageCustomVisualHandler : CompositionCustomVisualHandler
 
 		using var lease = skia.Lease();
 
+#if !BROWSER
 		if (lease.GrContext != null && !image.IsTextureBacked)
 		{
 			var gpuImage = image.ToTextureImage(lease.GrContext);
 			image.Dispose();
 			image = gpuImage;
 		}
+#endif
 
 		using var paint = new SKPaint();
 		paint.ColorF = new SKColorF(0, 0, 0, (float)lease.CurrentOpacity);
